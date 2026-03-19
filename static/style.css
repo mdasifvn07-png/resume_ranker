@@ -1,0 +1,116 @@
+/* ── Global ─────────────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6fb;
+  color: #1a1a2e;
+}
+
+/* ── Navbar ─────────────────────────────────────────── */
+.navbar { box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+/* ── Hero section ───────────────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, #4A55A2 0%, #7B66D4 100%);
+  color: white;
+  padding: 80px 20px;
+}
+.hero-section h1 { color: white; }
+.hero-section p  { color: rgba(255,255,255,0.88); }
+
+/* ── Feature cards (home page) ──────────────────────── */
+.feature-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+.feature-icon {
+  font-size: 2.6rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Upload zone (drag-and-drop) ────────────────────── */
+.upload-zone {
+  border: 2.5px dashed #4A55A2;
+  border-radius: 14px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  background: white;
+}
+.upload-zone:hover {
+  background: #f0f2ff;
+  border-color: #2230a8;
+}
+.upload-zone.drag-over {
+  background: #e6eaff;
+  border-color: #1a24a0;
+}
+.upload-icon { font-size: 2.8rem; margin-bottom: 0.5rem; }
+
+/* ── Candidate cards (results page) ────────────────── */
+.candidate-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s ease;
+}
+.candidate-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+}
+
+.rank-badge {
+  background: #4A55A2;
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.score-badge {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.score-high { background: #d1f5e2; color: #0f6937; }
+.score-mid  { background: #fff3cd; color: #856404; }
+.score-low  { background: #f8d7da; color: #842029; }
+
+/* ── Score circles (profile page) ──────────────────── */
+.score-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A55A2, #7B66D4);
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.score-quality {
+  background: linear-gradient(135deg, #198754, #20c997);
+}
+
+/* ── Suggestion block (profile page) ───────────────── */
+.suggestion-block {
+  background: #fff8f8;
+  border-left: 4px solid #dc3545;
+  padding: 14px 16px;
+  border-radius: 0 10px 10px 0;
+}
+
+/* ── Cards general ──────────────────────────────────── */
+.card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}

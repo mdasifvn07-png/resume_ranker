@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics – AI Resume Ranker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-primary px-4">
+    <a class="navbar-brand fw-bold" href="/">🎯 AI Resume Ranker</a>
+    <a href="/results" class="btn btn-outline-light btn-sm">← Results</a>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="fw-bold mb-4">Analytics Dashboard</h2>
+
+    <div class="row g-4">
+
+      <!-- Score bar chart -->
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h5 class="fw-semibold mb-3">Candidate Score Distribution</h5>
+          <canvas id="scoreChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Top skills horizontal bar chart -->
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h5 class="fw-semibold mb-3">Top Skills Across All Candidates</h5>
+          <canvas id="skillsChart" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Summary table -->
+      <div class="col-12">
+        <div class="card p-4">
+          <h5 class="fw-semibold mb-3">Summary Table</h5>
+          <table class="table table-striped table-hover">
+            <thead class="table-dark">
+              <tr>
+                <th>Rank</th>
+                <th>Candidate</th>
+                <th>Match Score</th>
+                <th>Quality Score</th>
+                <th>Experience</th>
+                <th>Skills Matched</th>
+                <th>Skills Missing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in candidates %}
+              <tr>
+                <td>#{{ c.rank }}</td>
+                <td><a href="/candidate/{{ c.filename }}">{{ c.name }}</a></td>
+                <td>
+                  <div class="progress" style="height:14px;min-width:80px">
+                    <div class="progress-bar {% if c.score >= 70 %}bg-success{% elif c.score >= 40 %}bg-warning{% else %}bg-danger{% endif %}"
+                         style="width:{{ c.score }}%">{{ c.score }}%</div>
+                  </div>
+                </td>
+                <td>{{ c.quality_score }}%</td>
+                <td>{{ c.experience }} yr{{ 's' if c.experience != 1 else '' }}</td>
+                <td><span class="badge bg-success">{{ c.matched_skills|length }}</span></td>
+                <td><span class="badge bg-danger">{{ c.missing_skills|length }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script>
+    // Pass Flask data into JavaScript using Jinja2's tojson filter
+    const names     = {{ names     | tojson }};
+    const scores    = {{ scores    | tojson }};
+    const topSkills = {{ top_skills| tojson }};
+
+    // ── Score bar chart ──────────────────────────────────────
+    new Chart(document.getElementById('scoreChart'), {
+      type: 'bar',
+      data: {
+        labels: names,
+        datasets: [{
+          label: 'Match Score (%)',
+          data: scores,
+          backgroundColor: scores.map(s =>
+            s >= 70 ? '#198754' : s >= 40 ? '#ffc107' : '#dc3545'),
+          borderRadius: 6,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, max: 100,
+               title: { display: true, text: 'Score (%)' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+
+    // ── Skills horizontal bar chart ──────────────────────────
+    new Chart(document.getElementById('skillsChart'), {
+      type: 'bar',
+      data: {
+        labels: topSkills.map(s => s[0]),
+        datasets: [{
+          label: 'Candidates with this skill',
+          data: topSkills.map(s => s[1]),
+          backgroundColor: '#4A55A2',
+          borderRadius: 4
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        scales: {
+          x: { beginAtZero: true, ticks: { stepSize: 1 } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
